@@ -202,19 +202,18 @@ button.DialogButton._DialogLayout.Primary:enabled {
 ._7AlhCx3XGzBeIrQaCneUD {
     padding: 2px 12px !important;
     margin-inline: 3px !important;
-    transform: translateY(-5px);
+    /* No transform: a shifted keycap stops matching its own click area. */
     border-radius: 9px !important;
     border: 1px solid rgba(255, 255, 255, 0.07) !important;
     background-color: rgba(255, 255, 255, 0.025) !important;
     box-shadow: var(--keycap-depth) !important;
-    transition: box-shadow .15s ease, border-color .15s ease, background-color .15s ease, transform .08s ease !important;
+    transition: box-shadow .15s ease, border-color .15s ease, background-color .15s ease !important;
 }
 ._7AlhCx3XGzBeIrQaCneUD:not(._2cO0HdvLEGAdhosLekWsmo):hover {
     border-color: rgba(0, 212, 255, 0.55) !important;
     box-shadow: var(--keycap-depth), var(--glow-cyan) !important;
 }
 ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ {
-    transform: translateY(-4px);
     border-color: rgba(255, 45, 120, 0.75) !important;
     background: var(--neon-line) left bottom / 100% 2px no-repeat, rgba(255, 45, 120, 0.13) !important;
     box-shadow: var(--keycap-pressed), 0 0 12px rgba(255, 45, 120, 0.40) !important;
@@ -1017,10 +1016,12 @@ body ._1Ky59qmywxOUtNcI1cgmkX ._2Lu3d-5qLmW4i19ysTt2jT:nth-of-type(1):not(svg)::
 /* ---------- 24. Compact super nav: smaller keycaps, more air above ---------- */
 ._7AlhCx3XGzBeIrQaCneUD {
     padding: 0 10px !important;
-    transform: translateY(-3px);
-}
-._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ {
-    transform: translateY(-3px);
+    /* Keep the keycap's paint box and click box identical: stay in normal
+       flow, sit above neighbouring header rows, never act as a drag area. */
+    transform: none !important;
+    position: relative;
+    z-index: 2;
+    -valve-app-region: no-drag;
 }
 ._7AlhCx3XGzBeIrQaCneUD ._19axKcqYRuaJ8vdYKYmtTQ {
     font-size: 86% !important;
