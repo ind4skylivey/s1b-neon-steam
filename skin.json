@@ -11,6 +11,12 @@
         "Keycaps"
     ],
     "version": "1.1.0",
+    "github": {
+        "owner": "ind4skylivey",
+        "repo_name": "s1b-neon-steam"
+    },
+    "header_image": "https://raw.githubusercontent.com/ind4skylivey/s1b-neon-steam/main/screenshots/profile.png",
+    "splash_image": "https://raw.githubusercontent.com/ind4skylivey/s1b-neon-steam/main/screenshots/library-menu.png",
     "Steam-WebKit": "webkit.css",
     "RootColors": "css/main/root-colors.css",
     "UseDefaultPatches": true,
