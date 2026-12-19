@@ -5,7 +5,7 @@
 <br>
 
 ![Millennium theme](https://img.shields.io/badge/Millennium-theme-ff2d78?style=for-the-badge&labelColor=120926)
-![Version](https://img.shields.io/badge/version-1.0.0-00d4ff?style=for-the-badge&labelColor=120926)
+![Version](https://img.shields.io/badge/version-1.1.0-00d4ff?style=for-the-badge&labelColor=120926)
 ![License MIT](https://img.shields.io/badge/license-MIT-00ff41?style=for-the-badge&labelColor=120926)
 ![Based on Material-Theme](https://img.shields.io/badge/based%20on-Material--Theme-d04dff?style=for-the-badge&labelColor=120926)
 ![JetBrainsMono Nerd Font](https://img.shields.io/badge/font-JetBrainsMono%20Nerd%20Font-ffb59f?style=for-the-badge&labelColor=120926)

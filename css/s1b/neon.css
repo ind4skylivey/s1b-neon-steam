@@ -856,10 +856,10 @@ body .discount_pct {
     letter-spacing: 0.12em;
     text-shadow: 0 0 6px rgba(208, 77, 255, 0.8), 0 0 16px rgba(208, 77, 255, 0.4);
 }
-._1CTr1yKRkOXnJ4gSS1-1A3 { background: linear-gradient(90deg, #00d4ff, rgba(208, 77, 255, 0.4) 50%, transparent) !important; height: 1px; }
+._1CTr1yKRkOXnJ4gSS1-1A3 { background: linear-gradient(90deg, transparent, rgba(255, 45, 120, 0.7), rgba(208, 77, 255, 0.6), rgba(0, 212, 255, 0.7), transparent) !important; height: 1px; }
 ._1CGnw50aAma6AYKF51Qzsm { color: #00d4ff !important; }
 ._3raSL6OYLHmLlbF96kGtnr { background: linear-gradient(180deg, #ff2d78, #d04dff) !important; }
-._3GBFL10vEfhI28U95WaqMj { border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(208, 77, 255, 0.35); }
+._3GBFL10vEfhI28U95WaqMj { border-radius: 12px; box-shadow: none !important; }
 .eXF8xL2LUtzeWMbK-FSRz { color: #00d4ff !important; text-shadow: 0 0 8px rgba(0, 212, 255, 0.5); }
 
 /* ---------- 28. Settings dialogs ---------- */
@@ -935,10 +935,10 @@ body .discount_pct {
 
 /* ---------- 22. Dropdown / context menus: terminal keycap items ---------- */
 ._3pofGqV0buiKAfMPEs3_82,
-._20v4MHXd0kP4rRu6ZTAGQU,
-._14wqdluDeDnnEcg3OSLEmd {
+._20v4MHXd0kP4rRu6ZTAGQU {
+    box-sizing: border-box !important;
     padding: 6px !important;
-    border: 1px solid rgba(208, 77, 255, 0.55) !important;
+    border: 1px solid rgba(208, 77, 255, 0.65) !important;
     border-radius: 12px !important;
     background:
         var(--neon-line) left top / 100% 2px no-repeat,
@@ -946,6 +946,46 @@ body .discount_pct {
         rgba(22, 11, 42, 0.92) !important;
     backdrop-filter: blur(16px) saturate(140%);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 10px rgba(208, 77, 255, 0.40), 0 0 26px rgba(255, 45, 120, 0.18) !important;
+}
+/* X11 popup window (LIBRARY / STORE hover submenus): Steam sizes the window to
+   the menu, so any padding or border on the popup <html> pushes the menu past
+   the right and bottom edges. Keep the popup frame empty and square. */
+html._14wqdluDeDnnEcg3OSLEmd,
+html._14wqdluDeDnnEcg3OSLEmd body {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+}
+/* Popup menu fills the window: square outer border flush with the window edge
+   (no rounded corner for the square X11 corners to show through). The second,
+   rounded border is drawn inside by ::after. */
+html._14wqdluDeDnnEcg3OSLEmd ._3pofGqV0buiKAfMPEs3_82,
+html._14wqdluDeDnnEcg3OSLEmd ._2EstNjFIIZm_WUSKm5Wt7n {
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+}
+html._14wqdluDeDnnEcg3OSLEmd ._3pofGqV0buiKAfMPEs3_82 {
+    padding: 10px !important;
+    border: 1px solid rgba(208, 77, 255, 0.45) !important;
+    border-radius: 0 !important;
+}
+html._14wqdluDeDnnEcg3OSLEmd ._3pofGqV0buiKAfMPEs3_82::after,
+html._14wqdluDeDnnEcg3OSLEmd ._2EstNjFIIZm_WUSKm5Wt7n:not(._3pofGqV0buiKAfMPEs3_82)::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 4px !important;
+    border: 1px solid rgba(208, 77, 255, 0.65) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 10px rgba(208, 77, 255, 0.22) !important;
+    pointer-events: none !important;
+    z-index: 10 !important;
 }
 ._3pofGqV0buiKAfMPEs3_82 ._2jXHP0742MyApMUVUM8IFn,
 ._1n7Wloe5jZ6fSuvV18NNWI,
@@ -1058,4 +1098,84 @@ body ._1Ky59qmywxOUtNcI1cgmkX ._2Lu3d-5qLmW4i19ysTt2jT:nth-of-type(1):not(svg)::
     opacity: 0.8;
     pointer-events: none !important;
     cursor: default !important;
+}
+
+/* ---------- 32. Header: URL bar and root menu as subtle keycaps ---------- */
+/* Matches the STORE / LIBRARY / COMMUNITY keycaps. No transform: a shifted
+   element stops matching its own click area (see PR #3). */
+._1bGewp3tfzqAF6fVTFFUOz .UkR3sY319PuaUNuUWks2K {
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 9px !important;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+._1bGewp3tfzqAF6fVTFFUOz .UkR3sY319PuaUNuUWks2K:hover,
+._1bGewp3tfzqAF6fVTFFUOz .UkR3sY319PuaUNuUWks2K:focus-within {
+    border-color: rgba(0, 212, 255, 0.55) !important;
+    box-shadow: inset 0 0 0 1px rgba(0, 212, 255, 0.18), var(--glow-cyan) !important;
+}
+body ._1Ky59qmywxOUtNcI1cgmkX ._2Lu3d-5qLmW4i19ysTt2jT {
+    padding: 1px 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 9px !important;
+    transition: color .15s ease, text-shadow .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+body ._1Ky59qmywxOUtNcI1cgmkX ._2Lu3d-5qLmW4i19ysTt2jT:hover {
+    border-color: rgba(0, 212, 255, 0.55) !important;
+    box-shadow: var(--keycap-depth), var(--glow-cyan) !important;
+}
+
+/* ---------- 33. Friends list: group divider as magenta -> cyan gradient ---------- */
+.FriendsListContent .friendlistListContainer .friendGroup {
+    border-color: transparent !important;
+    border-image: linear-gradient(90deg, transparent, rgba(255, 45, 120, 0.7), rgba(208, 77, 255, 0.6), rgba(0, 212, 255, 0.7), transparent) 1 !important;
+}
+
+/* ---------- 34. Downloads: hover card, SCHEDULED buttons, settings gear ---------- */
+/* Floating hover card (game preview with TIME PLAYED) */
+.HoverPositionPopup > div {
+    background: rgba(22, 11, 42, 0.86) !important;
+    border: 1px solid rgba(208, 77, 255, 0.70) !important;
+    border-radius: 10px !important;
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 12px rgba(208, 77, 255, 0.40), 0 0 24px rgba(255, 45, 120, 0.18) !important;
+}
+.HoverPositionPopup > div ._3XGRklQrZMakU2xaYB0cLD {
+    border-color: transparent !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+/* SCHEDULED row: separate the download (left) and remove (right) buttons */
+._1ugNiylO2vKXhirsGocAxa .OINnOU8K5HzPe2nzczpZi ._1cMXIpc5BRVY11dIrWKMNW ._2ZfashhZu6uE9fCwyPS9mJ._2WEwEIAncE7-wa4Ye07a8x,
+._1ugNiylO2vKXhirsGocAxa .OINnOU8K5HzPe2nzczpZi ._1cMXIpc5BRVY11dIrWKMNW:has(._2ZfashhZu6uE9fCwyPS9mJ ._3oavRVhIS9tC3vBsFT4Ggi:not(._2xR-V97DWI7svSjgiCb3N-)) ._2ZfashhZu6uE9fCwyPS9mJ._2WEwEIAncE7-wa4Ye07a8x {
+    margin-left: 6px !important;
+}
+/* Remove (x): dark keycap with magenta border; download stays primary pink */
+._1ugNiylO2vKXhirsGocAxa .OINnOU8K5HzPe2nzczpZi ._1cMXIpc5BRVY11dIrWKMNW ._2ZfashhZu6uE9fCwyPS9mJ._2WEwEIAncE7-wa4Ye07a8x ._3oavRVhIS9tC3vBsFT4Ggi,
+._1ugNiylO2vKXhirsGocAxa .OINnOU8K5HzPe2nzczpZi ._1cMXIpc5BRVY11dIrWKMNW ._2ZfashhZu6uE9fCwyPS9mJ._2WEwEIAncE7-wa4Ye07a8x ._3oavRVhIS9tC3vBsFT4Ggi:enabled,
+._1ugNiylO2vKXhirsGocAxa .OINnOU8K5HzPe2nzczpZi ._1cMXIpc5BRVY11dIrWKMNW ._2ZfashhZu6uE9fCwyPS9mJ._2WEwEIAncE7-wa4Ye07a8x ._3oavRVhIS9tC3vBsFT4Ggi:hover {
+    background: rgba(13, 11, 22, 0.92) !important;
+    color: #ff2d78 !important;
+    border: 1px solid rgba(255, 45, 120, 0.80) !important;
+    box-shadow: var(--keycap-depth), 0 0 8px rgba(255, 45, 120, 0.30) !important;
+}
+._1ugNiylO2vKXhirsGocAxa .OINnOU8K5HzPe2nzczpZi ._1cMXIpc5BRVY11dIrWKMNW ._2ZfashhZu6uE9fCwyPS9mJ._2WEwEIAncE7-wa4Ye07a8x ._3oavRVhIS9tC3vBsFT4Ggi:hover {
+    background: rgba(255, 45, 120, 0.14) !important;
+    box-shadow: var(--keycap-depth), var(--glow-pink) !important;
+}
+._1ugNiylO2vKXhirsGocAxa .OINnOU8K5HzPe2nzczpZi ._1cMXIpc5BRVY11dIrWKMNW ._2ZfashhZu6uE9fCwyPS9mJ._2WEwEIAncE7-wa4Ye07a8x ._3oavRVhIS9tC3vBsFT4Ggi svg {
+    fill: #ff2d78 !important;
+    color: #ff2d78 !important;
+}
+/* Settings gear: dark keycap, neon hover */
+._117rQTHH1RIewY7sSlvg3Z {
+    padding: 4px 6px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 9px !important;
+    background: rgba(17, 14, 28, 0.85) !important;
+    box-shadow: var(--keycap-depth) !important;
+    transition: border-color .15s ease, box-shadow .15s ease, color .15s ease;
+}
+._117rQTHH1RIewY7sSlvg3Z:hover {
+    border-color: rgba(0, 212, 255, 0.55) !important;
+    box-shadow: var(--keycap-depth), var(--glow-cyan) !important;
 }
