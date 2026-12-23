@@ -65,27 +65,25 @@ A lit city at night that is still easy to read.
 
 S1B Neon is a regular Millennium theme: a folder with a `skin.json` inside Millennium's themes directory.
 
-1. Clone or download this repository into your Steam themes folder, in a folder called `S1B-Neon`:
+1. Clone or download this repository into your Millennium themes folder, in a folder called `S1B-Neon`:
 
    ```sh
    # Linux
-   cd ~/.steam/steam/steamui/skins
+   cd ~/.steam/steam/millennium/themes
    git clone https://github.com/ind4skylivey/s1b-neon-steam.git S1B-Neon
    ```
 
    | OS      | Themes folder |
    |---------|---------------|
-   | Linux   | `~/.steam/steam/steamui/skins` |
-   | Windows | `<Steam>\millennium\themes` (older Millennium versions: `<Steam>\steamui\skins`) |
+   | Linux   | `~/.steam/steam/millennium/themes` |
+   | Windows | `<Steam>\millennium\themes` |
 
-   `<Steam>` is your Steam install path, usually `C:\Program Files (x86)\Steam`.
+   `<Steam>` is your Steam install path, usually `C:\Program Files (x86)\Steam`. See the [Millennium file system reference](https://docs.steambrew.app/users/getting-started/structure) if your install path differs.
 
 2. Open Steam, go to **Settings → Themes** (the Millennium page) and pick **S1B Neon** under **Client Theme**.
 3. Restart Steam when Millennium asks you to.
 
 S1B Neon is self-contained. You do not need Material-Theme installed.
-
-The theme folders Millennium uses can differ by distro or Millennium version. If yours is not listed above, check the [Millennium file system reference](https://docs.steambrew.app/users/getting-started/structure).
 
 ## Configuration
 
